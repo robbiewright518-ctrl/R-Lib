@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R-Lib UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="root">
+    <div id="textui" class="textui hidden" aria-hidden="true">
+      <div class="textui__key" id="textuiKey">E</div>
+      <div class="textui__text" id="textuiText">Press E</div>
+    </div>
+
+    <div id="notifications" class="notifications"></div>
+
+    <div id="contextBackdrop" class="context-backdrop hidden" aria-hidden="true"></div>
+    <div id="context" class="context hidden" aria-hidden="true">
+      <div class="context__header" id="contextTitle">Menu</div>
+      <div class="context__list" id="contextList"></div>
+      <div class="context__footer">ESC to close</div>
+    </div>
+
+    <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true"></div>
+
+    <div id="progress" class="progress hidden" aria-hidden="true">
+      <div class="progress__ring">
+        <svg viewBox="0 0 120 120" class="progress__svg">
+          <circle cx="60" cy="60" r="52" class="progress__track" />
+          <circle cx="60" cy="60" r="52" class="progress__value" id="progressCircle" />
+        </svg>
+        <div class="progress__center">
+          <div class="progress__percent" id="progressPercent">0%</div>
+          <div class="progress__label" id="progressLabel">Working...</div>
+        </div>
+      </div>
+      <div class="progress__hint" id="progressHint">ESC to cancel</div>
+    </div>
+
+    <div id="input" class="modal hidden" aria-hidden="true">
+      <div class="modal__header" id="inputTitle">Input</div>
+      <div class="modal__body" id="inputBody"></div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="inputCancel">Cancel</button>
+        <button class="btn btn--primary" id="inputSubmit">Submit</button>
+      </div>
+    </div>
+
+    <div id="skill" class="modal hidden" aria-hidden="true">
+      <div class="modal__header" id="skillTitle">Skillcheck</div>
+      <div class="modal__body">
+        <div class="skill__instructions" id="skillInstructions">Press E when the marker is inside the zone</div>
+        <div class="skill__bar" id="skillBar">
+          <div class="skill__zone" id="skillZone"></div>
+          <div class="skill__marker" id="skillMarker"></div>
+        </div>
+        <div class="skill__hint" id="skillHint">Key: E</div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="skillCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
